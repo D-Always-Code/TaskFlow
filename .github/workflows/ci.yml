@@ -34,6 +34,7 @@ jobs:
             CARGO_INCREMENTAL: 0
             # Override .cargo/config.toml's shared local build-dir for rust-cache...
             CARGO_BUILD_BUILD_DIR: '{workspace-root}/target'
+            DB_CONNECTION: mysql
             DATABASE_URL: mariadb://root@127.0.0.1:3306/db_taskflow
         steps:
             - uses: actions/checkout@v7
