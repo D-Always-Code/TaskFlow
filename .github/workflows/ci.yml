@@ -17,18 +17,18 @@ jobs:
         name: Rust
         runs-on: ubuntu-latest
         services:
-            postgres:
-                image: postgres:18-alpine
+            mysql:
+                image: mariadb:10.4
                 env:
-                    POSTGRES_PASSWORD: password
-                    POSTGRES_DB: laravel
+                    MYSQL_ROOT_PASSWORD: password
+                    MYSQL_DATABASE: db_taskflow
                 ports:
-                    - 5432:5432
+                    - 3306:3306
                 options: >-
-                    --health-cmd "pg_isready -U postgres"
+                    --health-cmd "healthcheck.sh --connect --innodb_initialized"
                     --health-interval 5s
                     --health-timeout 5s
-                    --health-retries 10
+                    --health-retries 10            
         env:
             CARGO_TERM_COLOR: always
             CARGO_INCREMENTAL: 0
